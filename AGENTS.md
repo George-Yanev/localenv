@@ -17,6 +17,9 @@
   desired settings deliberately and preserve user-installed tools.
 - Commit the known-good setup before making a prompt experiment, so it is easy
   to return to the last accepted configuration.
+- Routine Git staging, commits, and pushes for this repository are
+  pre-authorized. Do not ask before them; ask only before destructive Git
+  operations or when the target or scope is ambiguous.
 
 ## What was configured
 
