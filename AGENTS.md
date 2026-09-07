@@ -5,6 +5,8 @@
 - macOS on Apple Silicon, Ghostty, and Zsh.
 - Responsiveness is non-negotiable, including huge dirty Git repositories. Do
   not introduce synchronous prompt Git work or broad scans.
+- Prefer a restrained, low-saturation prompt. Reserve strong color for useful
+  state such as Git changes, failures, or battery state.
 - Prefer Oh My Posh streaming with native Git; it replaced Spaceship because
   Spaceship's Zsh PTY async worker was unreliable on this Mac.
 - Use Homebrew only for native base utilities. Use mise for runtimes,

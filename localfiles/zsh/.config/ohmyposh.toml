@@ -6,6 +6,20 @@ final_space = true
 streaming = 100
 console_title_template = "{{ .Shell }} in {{ .Folder }}"
 
+[palette]
+base = "#1e1e2e"
+surface0 = "#313244"
+surface1 = "#45475a"
+surface2 = "#585b70"
+text = "#cdd6f4"
+subtext = "#a6adc8"
+lavender = "#b4befe"
+blue = "#89b4fa"
+teal = "#94e2d5"
+yellow = "#f9e2af"
+peach = "#fab387"
+red = "#f38ba8"
+
 [[blocks]]
 type = "prompt"
 alignment = "left"
@@ -13,8 +27,8 @@ alignment = "left"
 [[blocks.segments]]
 type = "session"
 style = "diamond"
-background = "#c386f1"
-foreground = "#ffffff"
+background = "p:surface1"
+foreground = "p:text"
 leading_diamond = "\ue0b6"
 trailing_diamond = "\ue0b0"
 template = " {{ .UserName }} "
@@ -22,8 +36,8 @@ template = " {{ .UserName }} "
 [[blocks.segments]]
 type = "path"
 style = "powerline"
-background = "#ff479c"
-foreground = "#ffffff"
+background = "p:surface0"
+foreground = "p:text"
 powerline_symbol = "\ue0b0"
 template = " \uea83  {{ .Path }} "
 [blocks.segments.properties]
@@ -34,17 +48,17 @@ style = "folder"
 [[blocks.segments]]
 type = "git"
 style = "powerline"
-foreground = "#193549"
-background = "#fffb38"
+foreground = "p:text"
+background = "p:surface1"
 leading_diamond = "\ue0b6"
 powerline_symbol = "\ue0b0"
 trailing_diamond = "\ue0b4"
 template = " {{ .UpstreamIcon }}{{ .HEAD }}{{ if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} "
 background_templates = [
-  "{{ if or (.Working.Changed) (.Staging.Changed) }}#FF9248{{ end }}",
-  "{{ if and (gt .Ahead 0) (gt .Behind 0) }}#ff4500{{ end }}",
-  "{{ if gt .Ahead 0 }}#B388FF{{ end }}",
-  "{{ if gt .Behind 0 }}#B388FF{{ end }}",
+  "{{ if or (.Working.Changed) (.Staging.Changed) }}p:peach{{ end }}",
+  "{{ if and (gt .Ahead 0) (gt .Behind 0) }}p:red{{ end }}",
+  "{{ if gt .Ahead 0 }}p:lavender{{ end }}",
+  "{{ if gt .Behind 0 }}p:lavender{{ end }}",
 ]
 [blocks.segments.properties]
 # Avoid foreground `git status`; the prompt server refreshes this in the background.
@@ -54,24 +68,24 @@ branch_template = "{{ trunc 25 .Branch }}"
 [[blocks.segments]]
 type = "node"
 style = "powerline"
-background = "#6CA35E"
-foreground = "#ffffff"
+background = "p:surface0"
+foreground = "p:teal"
 powerline_symbol = "\ue0b0"
 template = " \ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }} "
 
 [[blocks.segments]]
 type = "go"
 style = "powerline"
-background = "#8ED1F7"
-foreground = "#111111"
+background = "p:surface0"
+foreground = "p:blue"
 powerline_symbol = "\ue0b0"
 template = " \ue626 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
 
 [[blocks.segments]]
 type = "python"
 style = "powerline"
-background = "#FFDE57"
-foreground = "#111111"
+background = "p:surface0"
+foreground = "p:yellow"
 powerline_symbol = "\ue0b0"
 template = " \ue235 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
 [blocks.segments.properties]
@@ -81,16 +95,16 @@ fetch_virtual_env = false
 [[blocks.segments]]
 type = "rust"
 style = "powerline"
-background = "#CE422B"
-foreground = "#ffffff"
+background = "p:surface0"
+foreground = "p:peach"
 powerline_symbol = "\ue0b0"
 template = " \ue7a8 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
 
 [[blocks.segments]]
 type = "ruby"
 style = "powerline"
-background = "#AE1401"
-foreground = "#ffffff"
+background = "p:surface0"
+foreground = "p:red"
 powerline_symbol = "\ue0b0"
 template = " \ue791 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
 [blocks.segments.properties]
@@ -99,16 +113,16 @@ display_mode = "files"
 [[blocks.segments]]
 type = "julia"
 style = "powerline"
-background = "#4063D8"
-foreground = "#111111"
+background = "p:surface0"
+foreground = "p:lavender"
 powerline_symbol = "\ue0b0"
 template = " \ue624 {{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
 
 [[blocks.segments]]
 type = "azfunc"
 style = "powerline"
-background = "#FEAC19"
-foreground = "#ffffff"
+background = "p:surface0"
+foreground = "p:yellow"
 powerline_symbol = "\ue0b0"
 template = " \uf0e7{{ if .Error }}{{ .Error }}{{ else }}{{ .Full }}{{ end }} "
 [blocks.segments.properties]
@@ -117,12 +131,12 @@ display_mode = "files"
 [[blocks.segments]]
 type = "aws"
 style = "powerline"
-foreground = "#ffffff"
+foreground = "p:subtext"
 powerline_symbol = "\ue0b0"
 template = " \ue7ad {{ .Profile }}{{ if .Region }}@{{ .Region }}{{ end }} "
 background_templates = [
-  "{{ if contains \"default\" .Profile }}#FFA400{{ end }}",
-  "{{ if contains \"jan\" .Profile }}#f1184c{{ end }}",
+  "{{ if contains \"default\" .Profile }}p:surface0{{ end }}",
+  "{{ if contains \"jan\" .Profile }}p:surface0{{ end }}",
 ]
 [blocks.segments.properties]
 display_default = false
@@ -130,16 +144,16 @@ display_default = false
 [[blocks.segments]]
 type = "root"
 style = "powerline"
-background = "#ffff66"
-foreground = "#111111"
+background = "p:surface0"
+foreground = "p:yellow"
 powerline_symbol = "\ue0b0"
 template = " \uf0ad "
 
 [[blocks.segments]]
 type = "executiontime"
 style = "plain"
-background = "#83769c"
-foreground = "#ffffff"
+background = "p:surface0"
+foreground = "p:subtext"
 template = "<transparent>\ue0b0</> \ueba2 {{ .FormattedMs }}\u2800"
 [blocks.segments.properties]
 always_enabled = true
@@ -147,9 +161,9 @@ always_enabled = true
 [[blocks.segments]]
 type = "status"
 style = "diamond"
-background = "#00897b"
-foreground = "#ffffff"
-background_templates = ["{{ if gt .Code 0 }}#e91e63{{ end }}"]
+background = "p:surface1"
+foreground = "p:text"
+background_templates = ["{{ if gt .Code 0 }}p:red{{ end }}"]
 powerline_symbol = "\ue0b0"
 trailing_diamond = "\ue0b4"
 template = "<parentBackground>\ue0b0</> \ue23a "
@@ -162,22 +176,22 @@ type = "rprompt"
 [[blocks.segments]]
 type = "shell"
 style = "plain"
-background = "#0077c2"
-foreground = "#ffffff"
-template = "<#0077c2,transparent>\ue0b6</> \uf489 {{ .Name }} <transparent,#0077c2>\ue0b2</>"
+background = "p:surface0"
+foreground = "p:subtext"
+template = "<p:surface0,transparent>\ue0b6</> \uf489 {{ .Name }} <transparent,p:surface0>\ue0b2</>"
 
 [[blocks.segments]]
 type = "battery"
 style = "powerline"
-background = "#f36943"
-foreground = "#ffffff"
+background = "p:surface0"
+foreground = "p:subtext"
 invert_powerline = true
 powerline_symbol = "\ue0b2"
 template = " {{ if not .Error }}{{ .Icon }}{{ .Percentage }}{{ end }}{{ .Error }}\uf295 "
 background_templates = [
-  "{{ if eq \"Charging\" .State.String }}#40c4ff{{ end }}",
-  "{{ if eq \"Discharging\" .State.String }}#ff5722{{ end }}",
-  "{{ if eq \"Full\" .State.String }}#4caf50{{ end }}",
+  "{{ if eq \"Charging\" .State.String }}p:blue{{ end }}",
+  "{{ if eq \"Discharging\" .State.String }}p:surface1{{ end }}",
+  "{{ if eq \"Full\" .State.String }}p:teal{{ end }}",
 ]
 [blocks.segments.properties]
 charged_icon = "\ue22f "
@@ -187,8 +201,8 @@ discharging_icon = "\ue231 "
 [[blocks.segments]]
 type = "time"
 style = "diamond"
-background = "#2e9599"
-foreground = "#111111"
+background = "p:surface1"
+foreground = "p:subtext"
 leading_diamond = "\ue0b2"
 trailing_diamond = "\ue0b4"
 template = " {{ .CurrentDate | date .Format }} "
