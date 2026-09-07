@@ -1,5 +1,6 @@
 # Confirm the installed font with: ghostty +list-fonts | rg -i 'Fira.*Nerd'
 font-family = "FiraCode Nerd Font"
+font-size = 12
 theme = Catppuccin Mocha
 cursor-style = bar
 cursor-style-blink = false
