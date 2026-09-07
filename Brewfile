@@ -1,51 +1,19 @@
-# ------------------------------------------------------------------------------
-# CLI
-# ------------------------------------------------------------------------------
-brew "mise"
-brew "fzf"
-brew "ripgrep"
+# Base native utilities only. Runtimes and developer CLIs are managed by mise.
 brew "bat"
 brew "coreutils"
-brew "neovim"
-brew "git"
 brew "curl"
-brew "neofetch"
+brew "direnv"
 brew "eza"
 brew "fd"
+brew "fzf"
+brew "git"
+brew "git-delta"
 brew "htop"
-brew "lesspipe"
-brew "pwgen"
-brew "zsh-completions"
-brew "stow"
-brew "entr"
-brew "assh"
-brew "gcal"
-brew "neofetch"
 brew "jq"
-brew "awscli"
-brew "direnv"
-brew "grpcurl"
-
-# ------------------------------------------------------------------------------
-# Taps
-# ------------------------------------------------------------------------------
-tap "homebrew/cask-fonts"
-
-# ------------------------------------------------------------------------------
-# Cask/GUI
-# ------------------------------------------------------------------------------
-
-# Fonts
-cask "font-fira-code"
+brew "lesspipe"
+brew "neovim"
+brew "ripgrep"
+brew "stow"
+brew "zoxide"
+brew "zsh-completions"
 cask "font-fira-code-nerd-font"
-cask "font-hasklug-nerd-font"
-
-cask "iterm2"
-cask "vlc"
-cask "keepassxc"
-cask "postman"
-cask "obsidian"
-# Copy/Paste buffer
-cask "maccy"
-cask "rectangle"
-cask "android-file-transfer"

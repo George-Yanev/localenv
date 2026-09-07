@@ -1,0 +1,3 @@
+# Compiled once by setup.sh: no plugin resolution or network work at startup.
+spaceship-prompt/spaceship-prompt path:spaceship.zsh
+zsh-users/zsh-autosuggestions

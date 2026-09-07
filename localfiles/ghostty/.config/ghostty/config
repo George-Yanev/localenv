@@ -1,0 +1,12 @@
+# Confirm the installed font with: ghostty +list-fonts | rg -i 'Fira.*Nerd'
+font-family = "FiraCode Nerd Font"
+font-size = 15
+theme = Catppuccin Mocha
+cursor-style = bar
+cursor-style-blink = false
+shell-integration = zsh
+shell-integration-features = ssh-env,ssh-terminfo,sudo
+cursor-click-to-move = true
+mouse-hide-while-typing = true
+macos-titlebar-style = transparent
+window-save-state = always

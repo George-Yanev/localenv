@@ -1,0 +1,14 @@
+# Global developer tools; pin project requirements in project-local mise.toml.
+[tool_alias]
+codex = "npm:@openai/codex"
+
+[tools]
+codex = "latest"
+neovim = "latest"
+node = "latest"
+go = "latest"
+python = "latest"
+rust = "latest"
+
+[settings]
+idiomatic_version_file_enable_tools = ["node", "python", "go", "ruby", "rust"]
