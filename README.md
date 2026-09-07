@@ -27,7 +27,8 @@ Neovim is deliberately framework-free. Space is the leader key.
 - `Space e`: toggle the file tree
 - `Space f f`: find files; `Space f g`: search project text; `Space f b`:
   switch buffers
-- `g d`: definition; `g r`: references; `K`: documentation
+- `g d`: definition; `g r`: references in a floating picker (`Enter` jumps,
+  `Esc` closes); `K`: documentation
 - `Space r n`: rename; `Space c a`: code action; `Space d`: diagnostics
 - `Space f`: format the current buffer
 - `]c` / `[c`: next / previous Git hunk; `Space h p`: preview hunk

@@ -44,7 +44,8 @@
   Go/Python/shell language tools. Blink owns completion triggers (including Go
   members after `.`); Tab/Shift-Tab cycle suggestions and Enter accepts the
   highlighted choice. Do not also enable Neovim's native completion menu. Never
-  add Mason or a framework distribution; avoid full-repository scans.
+  add Mason or a framework distribution; avoid full-repository scans. `gr`
+  uses fzf-lua's floating references picker so Escape dismisses results.
 - `setup.sh`: installs dependencies, backs up conflicts, stows files, and runs
   mise installation. `Brewfile` supplies mise itself as the bootstrap tool;
   all runtimes and developer CLIs remain mise-managed. It also bootstraps the
