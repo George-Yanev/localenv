@@ -8,5 +8,6 @@ shell-integration = zsh
 shell-integration-features = ssh-env,ssh-terminfo,sudo
 cursor-click-to-move = true
 mouse-hide-while-typing = true
+copy-on-select = clipboard
 macos-titlebar-style = transparent
 window-save-state = always
