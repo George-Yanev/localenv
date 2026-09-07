@@ -16,8 +16,9 @@
 
 - `localfiles/zsh`: shared history, cached completion, fzf bindings, zoxide,
   async history-only autosuggestions, aliases, and Oh My Posh.
-- Oh My Posh: streaming renderer, native Git status, concise two-line output,
-  and relevant Node/Python/Go/Rust sections.
+- Oh My Posh: repo-managed, streaming `jandedobbeleer` variant with native Git
+  status, language sections (including Rust), and a right-side battery display.
+  Do not reference `$POSH_THEMES_PATH`: Homebrew does not export it to shells.
 - Antidote compiles only autosuggestions to a static source file;
   no plugin resolution or network work occurs at shell startup.
 - `localfiles/mise`: the preserved Codex alias, Neovim, Node latest, Go,
