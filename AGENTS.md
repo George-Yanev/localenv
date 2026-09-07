@@ -29,6 +29,9 @@
 - Oh My Posh: repo-managed, streaming `jandedobbeleer` variant with native Git
   status, language sections (including Rust), and a right-side battery display.
   Do not reference `$POSH_THEMES_PATH`: Homebrew does not export it to shells.
+- Vendor CLI completions are generated on demand by `refresh-completions` into
+  `$XDG_DATA_HOME/zsh/completions`, which is added to `fpath` before `compinit`.
+  Do not source `command completion zsh` dynamically during shell startup.
 - Antidote compiles only autosuggestions to a static source file;
   no plugin resolution or network work occurs at shell startup.
 - `localfiles/mise`: the preserved Codex alias, Neovim, Node latest, Go,

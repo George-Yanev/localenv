@@ -1,0 +1,38 @@
+#!/usr/bin/env zsh
+# Generate vendor Zsh completions only when explicitly refreshed. This keeps
+# shell startup and prompt rendering free of CLI subprocesses.
+set -euo pipefail
+
+completion_dir="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/completions"
+command mkdir -p "$completion_dir"
+
+function generate_completion() {
+  local command_name=$1 completion_name=$2
+  shift 2
+
+  if (( ! $+commands[$command_name] )); then
+    return
+  fi
+
+  local temporary_file
+  temporary_file=$(mktemp "$completion_dir/.${completion_name}.XXXXXX")
+  if "$@" >| "$temporary_file"; then
+    command mv -f "$temporary_file" "$completion_dir/$completion_name"
+    print "Updated $completion_name"
+  else
+    command rm -f "$temporary_file"
+    print -u2 "Could not generate completion for $command_name"
+  fi
+}
+
+generate_completion mise _mise mise completion zsh
+generate_completion docker _docker docker completion zsh
+generate_completion kubectl _kubectl kubectl completion zsh
+generate_completion helm _helm helm completion zsh
+generate_completion gh _gh gh completion -s zsh
+generate_completion kind _kind kind completion zsh
+generate_completion minikube _minikube minikube completion zsh
+generate_completion k9s _k9s k9s completion zsh
+generate_completion argocd _argocd argocd completion zsh
+generate_completion flux _flux flux completion zsh
+generate_completion stern _stern stern completion zsh

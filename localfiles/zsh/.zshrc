@@ -9,6 +9,10 @@ setopt INTERACTIVE_COMMENTS NO_BEEP
 
 zmodload -i zsh/complist
 autoload -Uz compinit
+typeset -U path PATH fpath
+path=("$HOME/.local/bin" $path)
+completion_dir="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/completions"
+[[ -d "$completion_dir" ]] && fpath=("$completion_dir" $fpath)
 [[ -d "$HOME/.grok/completions/zsh" ]] && fpath=("$HOME/.grok/completions/zsh" $fpath)
 zstyle ':completion:*' menu select
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}'
@@ -18,6 +22,13 @@ zstyle ':completion:*' special-dirs true
 zcompdump="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/zcompdump-${ZSH_VERSION}"
 [[ -d ${zcompdump:h} ]] || command mkdir -p "${zcompdump:h}"
 compinit -d "$zcompdump"
+# Terraform distributes a Bash-style completion hook. Register it only when
+# Terraform exists; it asks Terraform for candidates on Tab, never on prompt.
+if (( $+commands[terraform] )); then
+  autoload -Uz bashcompinit
+  bashcompinit
+  complete -C terraform terraform
+fi
 if (( $+commands[mise] )); then
   eval "$(mise activate zsh)"
 elif [[ -x "$HOME/.local/bin/mise" ]]; then

@@ -48,4 +48,5 @@ if (( $+commands[mise] )); then
 else
   print -u2 'mise was not found on PATH; install it, then run: mise install'
 fi
+"$HOME/.local/bin/refresh-completions"
 print 'Done. Open a new Ghostty window to use Oh My Posh.'
