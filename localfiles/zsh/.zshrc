@@ -42,7 +42,24 @@ if [[ -f "$ANTIDOTE_HOME/.zsh_plugins.zsh" ]]; then
 fi
 
 if (( $+commands[eza] )); then
-  alias ls='eza --group-directories-first --icons=auto'
+  # eza intentionally gives -t a time-field argument, unlike BSD ls. Preserve
+  # the familiar `ls -ltra` workflow by translating its time-sort flag.
+  function ls() {
+    local arg has_time_sort=false
+    local -a ls_args
+    for arg in "$@"; do
+      if [[ "$arg" == -* && "$arg" == *t* ]]; then
+        has_time_sort=true
+        arg="${arg//t/}"
+      fi
+      [[ "$arg" == '-' ]] || ls_args+=("$arg")
+    done
+    if $has_time_sort; then
+      command eza --group-directories-first --icons=auto --sort=modified "${ls_args[@]}"
+    else
+      command eza --group-directories-first --icons=auto "${ls_args[@]}"
+    fi
+  }
   alias ll='eza --long --group-directories-first --icons=auto --git'
   alias la='eza --all --group-directories-first --icons=auto'
   alias lt='eza --tree --level=2 --group-directories-first --icons=auto'
@@ -54,7 +71,7 @@ alias gc='git commit' gcm='git commit -m' gca='git commit --amend' gcam='git com
 alias gd='git diff' gds='git diff --staged' gl='git log --oneline --decorate --graph -20'
 alias glo='git log --oneline --decorate -20' gp='git push' gpf='git push --force-with-lease'
 alias gpl='git pull --rebase' gb='git branch' gco='git checkout' gcb='git checkout -b'
-alias gst='git stash' gsp='git stash push' gpop='git stash pop' grb='git rebase'
+alias gst='git status' gsta='git stash' gsp='git stash push' gpop='git stash pop' grb='git rebase'
 alias grba='git rebase --abort' grbc='git rebase --continue' gfix='git commit --fixup'
 alias gundo='git reset --soft HEAD~1'
 [[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"

@@ -33,43 +33,29 @@ type = "node"
 style = "plain"
 foreground = "#a6e3a1"
 template = " 󰎙 {{ .Major }}"
-[blocks.segments.properties]
-cache_duration = "1h"
 
 [[blocks.segments]]
 type = "python"
 style = "plain"
 foreground = "#f9e2af"
 template = "  {{ .Major }}.{{ .Minor }}"
-[blocks.segments.properties]
-cache_duration = "1h"
 
 [[blocks.segments]]
-type = "golang"
+type = "go"
 style = "plain"
 foreground = "#89dceb"
 template = "  {{ .Major }}.{{ .Minor }}"
-[blocks.segments.properties]
-parse_mod_file = true
-cache_duration = "1h"
 
 [[blocks.segments]]
 type = "rust"
 style = "plain"
 foreground = "#fab387"
 template = "  {{ .Major }}.{{ .Minor }}"
-[blocks.segments.properties]
-cache_duration = "1h"
-
-[[blocks]]
-type = "rprompt"
-alignment = "right"
-
 [[blocks.segments]]
 type = "battery"
 style = "plain"
 foreground = "#f9e2af"
-template = "{{ if lt .Percentage 21.0 }}{{ .Icon }}{{ .Percentage }}%{{ end }}"
+template = " {{ .Icon }}{{ .Percentage }}%"
 
 [[blocks]]
 type = "prompt"
