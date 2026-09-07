@@ -11,6 +11,10 @@
   developer CLIs, Codex, Go, and other code-related tools.
 - Do not add Atuin unless asked.
 - This repository is the source of truth and deploys through GNU Stow.
+- Never overwrite an existing unmanaged configuration, especially mise. Merge
+  desired settings deliberately and preserve user-installed tools.
+- Commit the known-good setup before making a prompt experiment, so it is easy
+  to return to the last accepted configuration.
 
 ## What was configured
 
@@ -26,4 +30,5 @@
 - `localfiles/ghostty`: Nerd Font, shell integration, SSH/sudo terminfo support,
   cursor/mouse behavior, and macOS window preferences.
 - `setup.sh`: installs dependencies, backs up conflicts, stows files, and runs
-  mise installation.
+  mise installation. `Brewfile` supplies mise itself as the bootstrap tool;
+  all runtimes and developer CLIs remain mise-managed.
