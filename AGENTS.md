@@ -46,6 +46,7 @@
   highlighted choice. Do not also enable Neovim's native completion menu. Never
   add Mason or a framework distribution; avoid full-repository scans. `gr`
   uses fzf-lua's floating references picker so Escape dismisses results.
+  `<leader>b` goes back through the jump list; prefer it to Ctrl-o in docs.
 - `setup.sh`: installs dependencies, backs up conflicts, stows files, and runs
   mise installation. `Brewfile` supplies mise itself as the bootstrap tool;
   all runtimes and developer CLIs remain mise-managed. It also bootstraps the
