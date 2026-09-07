@@ -46,7 +46,8 @@ fi
 if (( $+commands[mise] )); then
   mise install
   # Plugins and parsers are bootstrapped once here; opening an editor later does
-  # not download or compile anything.
+  # not download or compile anything. Blink fetches its tagged Rust matcher.
+  mise exec neovim -- nvim --headless '+lua require("blink.cmp").setup({ fuzzy = { implementation = "prefer_rust" } })' +qa
   mise exec neovim -- nvim --headless '+lua require("nvim-treesitter").install({ "go", "gomod", "gosum", "python", "bash", "lua", "json", "yaml", "toml" }):wait(300000)' +qa
 else
   print -u2 'mise was not found on PATH; install it, then run: mise install'

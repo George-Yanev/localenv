@@ -24,7 +24,33 @@ vim.pack.add({
   { src = "https://github.com/ibhagwan/fzf-lua" },
   { src = "https://github.com/lewis6991/gitsigns.nvim" },
   { src = "https://github.com/nvim-treesitter/nvim-treesitter" },
+  -- A release tag gives Blink its prebuilt Rust matcher. It stays out of the
+  -- startup path after this one-time package fetch.
+  { src = "https://github.com/Saghen/blink.cmp", version = "v1.10.2" },
 })
+
+-- Blink is the completion interface; gopls remains the source of Go symbols,
+-- methods, signatures, and documentation. `super-tab` behaves like VS Code:
+-- completion appears while typing and after trigger characters such as `.`;
+-- Tab accepts the selected item, otherwise it keeps its normal indentation.
+local blink = require("blink.cmp")
+blink.setup({
+  keymap = { preset = "super-tab" },
+  appearance = { nerd_font_variant = "mono" },
+  completion = {
+    trigger = {
+      show_on_keyword = true,
+      show_on_trigger_character = true,
+    },
+    documentation = { auto_show = false },
+  },
+  signature = { enabled = true },
+  sources = { default = { "lsp", "path", "snippets", "buffer" } },
+  fuzzy = { implementation = "prefer_rust_with_warning" },
+})
+
+-- Advertise richer completion support before language servers start.
+vim.lsp.config("*", { capabilities = blink.get_lsp_capabilities() })
 
 require("nvim-tree").setup({
   disable_netrw = true,
@@ -123,9 +149,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
     map("<leader>rn", vim.lsp.buf.rename, "Rename symbol")
     map("<leader>ca", vim.lsp.buf.code_action, "Code action")
     map("<leader>d", vim.diagnostic.open_float, "Line diagnostics")
-    if client:supports_method("textDocument/completion") then
-      vim.lsp.completion.enable(true, client.id, event.buf, { autotrigger = true })
-    end
   end,
 })
 
