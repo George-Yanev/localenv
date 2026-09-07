@@ -42,7 +42,8 @@
   are Space; keep this declaration before all future mappings. It uses native
   LSP with Blink's Rust-backed completion UI and `vim.pack`, while mise owns
   Go/Python/shell language tools. Blink owns completion triggers (including Go
-  members after `.`); do not also enable Neovim's native completion menu. Never
+  members after `.`); Tab/Shift-Tab cycle suggestions and Enter accepts the
+  highlighted choice. Do not also enable Neovim's native completion menu. Never
   add Mason or a framework distribution; avoid full-repository scans.
 - `setup.sh`: installs dependencies, backs up conflicts, stows files, and runs
   mise installation. `Brewfile` supplies mise itself as the bootstrap tool;

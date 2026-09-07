@@ -31,9 +31,10 @@ Neovim is deliberately framework-free. Space is the leader key.
 - `Space r n`: rename; `Space c a`: code action; `Space d`: diagnostics
 - `Space f`: format the current buffer
 - `]c` / `[c`: next / previous Git hunk; `Space h p`: preview hunk
-- Completion is automatic while typing and after `.`. `Tab` accepts the
-  highlighted suggestion, `Ctrl-Space` opens it manually, `Ctrl-n` / `Ctrl-p`
-  choose an item, and `Ctrl-e` closes it. `Ctrl-k` toggles call signatures.
+- Completion is automatic while typing and after `.`. `Tab` / `Shift-Tab`
+  cycle suggestions; `Enter` accepts the highlighted one. `Ctrl-Space` opens
+  it manually, `Ctrl-n` / `Ctrl-p` choose an item, `Ctrl-e` closes it, and
+  `Ctrl-k` toggles call signatures.
 
 Go uses gopls with Blink's Rust-backed completion interface, Python uses
 BasedPyright plus Ruff, and shell scripts use bash-language-server, ShellCheck,

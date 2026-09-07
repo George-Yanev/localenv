@@ -30,12 +30,17 @@ vim.pack.add({
 })
 
 -- Blink is the completion interface; gopls remains the source of Go symbols,
--- methods, signatures, and documentation. `super-tab` behaves like VS Code:
--- completion appears while typing and after trigger characters such as `.`;
--- Tab accepts the selected item, otherwise it keeps its normal indentation.
+-- methods, signatures, and documentation. Completion appears while typing and
+-- after trigger characters such as `.`. Tab cycles choices; Enter accepts the
+-- selected one. Outside the menu both keys retain normal editor behavior.
 local blink = require("blink.cmp")
 blink.setup({
-  keymap = { preset = "super-tab" },
+  keymap = {
+    preset = "default",
+    ["<Tab>"] = { "select_next", "fallback" },
+    ["<S-Tab>"] = { "select_prev", "fallback" },
+    ["<CR>"] = { "accept", "fallback" },
+  },
   appearance = { nerd_font_variant = "mono" },
   completion = {
     trigger = {
