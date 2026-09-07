@@ -38,6 +38,8 @@
   Python, and Rust.
 - `localfiles/ghostty`: Nerd Font, shell integration, SSH/sudo terminfo support,
   cursor/mouse behavior, and macOS window preferences.
+- `localfiles/nvim`: minimal Neovim foundation. Both `<leader>` and local leader
+  are Space; keep this declaration before all future mappings.
 - `setup.sh`: installs dependencies, backs up conflicts, stows files, and runs
   mise installation. `Brewfile` supplies mise itself as the bootstrap tool;
   all runtimes and developer CLIs remain mise-managed.

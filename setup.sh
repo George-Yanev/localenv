@@ -33,7 +33,7 @@ for target in "$HOME/.zshrc" "$HOME/.config/ghostty/config"; do
 done
 
 cd "$dotfiles_dir"
-stow --restow --target "$HOME" zsh ghostty
+stow --restow --target "$HOME" zsh ghostty nvim
 
 mise_config="$HOME/.config/mise/config.toml"
 if [[ ! -e "$mise_config" || -L "$mise_config" ]]; then
