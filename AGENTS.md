@@ -39,7 +39,10 @@
 - `localfiles/ghostty`: Nerd Font, shell integration, SSH/sudo terminfo support,
   cursor/mouse behavior, and macOS window preferences.
 - `localfiles/nvim`: minimal Neovim foundation. Both `<leader>` and local leader
-  are Space; keep this declaration before all future mappings.
+  are Space; keep this declaration before all future mappings. It uses native
+  LSP/completion and `vim.pack`, while mise owns Go/Python/shell language tools.
+  Never add Mason or a framework distribution; avoid full-repository scans.
 - `setup.sh`: installs dependencies, backs up conflicts, stows files, and runs
   mise installation. `Brewfile` supplies mise itself as the bootstrap tool;
-  all runtimes and developer CLIs remain mise-managed.
+  all runtimes and developer CLIs remain mise-managed. It also bootstraps the
+  pinned Neovim plugins and selected Tree-sitter parsers once.

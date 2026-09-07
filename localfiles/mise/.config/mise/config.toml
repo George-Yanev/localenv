@@ -1,6 +1,13 @@
 # Global developer tools; pin project requirements in project-local mise.toml.
 [tool_alias]
 codex = "npm:@openai/codex"
+gopls = "go:golang.org/x/tools/gopls"
+ruff = "aqua:astral-sh/ruff"
+basedpyright = "npm:basedpyright"
+bash-language-server = "npm:bash-language-server"
+shfmt = "go:mvdan.cc/sh/v3/cmd/shfmt"
+shellcheck = "aqua:koalaman/shellcheck"
+tree-sitter = "aqua:tree-sitter/tree-sitter"
 
 [tools]
 codex = "latest"
@@ -9,6 +16,13 @@ node = "latest"
 go = "latest"
 python = "latest"
 rust = "latest"
+gopls = "latest"
+ruff = "latest"
+basedpyright = "latest"
+bash-language-server = "latest"
+shfmt = "latest"
+shellcheck = "latest"
+tree-sitter = "latest"
 
 [settings]
 idiomatic_version_file_enable_tools = ["node", "python", "go", "ruby", "rust"]

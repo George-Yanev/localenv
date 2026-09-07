@@ -45,6 +45,9 @@ fi
 
 if (( $+commands[mise] )); then
   mise install
+  # Plugins and parsers are bootstrapped once here; opening an editor later does
+  # not download or compile anything.
+  mise exec neovim -- nvim --headless '+lua require("nvim-treesitter").install({ "go", "gomod", "gosum", "python", "bash", "lua", "json", "yaml", "toml" }):wait(300000)' +qa
 else
   print -u2 'mise was not found on PATH; install it, then run: mise install'
 fi
