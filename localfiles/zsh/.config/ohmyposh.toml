@@ -1,0 +1,83 @@
+# Fast, compact Ghostty/Zsh prompt. Streaming avoids blocking Zsh; the native
+# Git engine avoids executing `git status` for ordinary repositories.
+version = 4
+final_space = true
+streaming = 100
+
+[[blocks]]
+type = "prompt"
+alignment = "left"
+newline = true
+
+[[blocks.segments]]
+type = "path"
+style = "plain"
+foreground = "#89dceb"
+template = "{{ .Path }}"
+[blocks.segments.properties]
+style = "folder"
+max_depth = 3
+
+[[blocks.segments]]
+type = "git"
+style = "plain"
+foreground = "#cba6f7"
+template = "  {{ .HEAD }}{{ if .Staging.Changed }} +{{ end }}{{ if .Working.Changed }} !{{ end }}{{ if gt .Working.Untracked 0 }} ?{{ end }}"
+placeholder = "  …"
+[blocks.segments.properties]
+native_status = true
+branch_icon = ""
+
+[[blocks.segments]]
+type = "node"
+style = "plain"
+foreground = "#a6e3a1"
+template = " 󰎙 {{ .Major }}"
+[blocks.segments.properties]
+cache_duration = "1h"
+
+[[blocks.segments]]
+type = "python"
+style = "plain"
+foreground = "#f9e2af"
+template = "  {{ .Major }}.{{ .Minor }}"
+[blocks.segments.properties]
+cache_duration = "1h"
+
+[[blocks.segments]]
+type = "golang"
+style = "plain"
+foreground = "#89dceb"
+template = "  {{ .Major }}.{{ .Minor }}"
+[blocks.segments.properties]
+parse_mod_file = true
+cache_duration = "1h"
+
+[[blocks.segments]]
+type = "rust"
+style = "plain"
+foreground = "#fab387"
+template = "  {{ .Major }}.{{ .Minor }}"
+[blocks.segments.properties]
+cache_duration = "1h"
+
+[[blocks]]
+type = "rprompt"
+alignment = "right"
+
+[[blocks.segments]]
+type = "battery"
+style = "plain"
+foreground = "#f9e2af"
+template = "{{ if lt .Percentage 21.0 }}{{ .Icon }}{{ .Percentage }}%{{ end }}"
+
+[[blocks]]
+type = "prompt"
+alignment = "left"
+newline = true
+
+[[blocks.segments]]
+type = "text"
+style = "plain"
+foreground = "#a6e3a1"
+template = "❯"

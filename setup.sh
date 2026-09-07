@@ -23,7 +23,9 @@ antidote bundle < "$dotfiles_dir/zsh/.config/antidote/plugins.txt" > "$antidote_
 # are safe to reuse. mise is handled separately below because it often contains
 # user-installed CLIs and should never be replaced automatically.
 for target in "$HOME/.zshrc" "$HOME/.config/ghostty/config"; do
-  if [[ -e "$target" && ! -L "$target" ]]; then
+  # A file within a stowed directory is naturally a regular file; its parent
+  # symlink is the ownership marker. Do not back it up or rename it.
+  if [[ -e "$target" && ! -L "$target" && ! -L "${target:h}" ]]; then
     backup="${target}.localenv-backup-$(date +%Y%m%d%H%M%S)"
     mv "$target" "$backup"
     print "Backed up $target to $backup"
@@ -46,4 +48,4 @@ if (( $+commands[mise] )); then
 else
   print -u2 'mise was not found on PATH; install it, then run: mise install'
 fi
-print 'Done. Open a new Ghostty window, then run: spaceship prompt'
+print 'Done. Open a new Ghostty window to use Oh My Posh.'

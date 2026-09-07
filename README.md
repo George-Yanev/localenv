@@ -1,6 +1,6 @@
 # localenv
 
-Fast macOS Zsh environment: Spaceship v4 with asynchronous Git status, native
+Fast macOS Zsh environment: Oh My Posh streaming with native Git status, native
 fzf history search, zoxide, autosuggestions, mise-managed developer tools, and
 Ghostty shell integration.
 
@@ -11,7 +11,7 @@ Ghostty shell integration.
 ```
 
 The installer uses Homebrew only for native terminal utilities, installs the
-two Zsh plugins with Antidote, stows the config into `$HOME`, then uses mise to
+Zsh autosuggestions plugin with Antidote, stows the config into `$HOME`, then uses mise to
 install the declared runtimes and Codex CLI. Conflicting unmanaged Zsh, mise,
 or Ghostty config is timestamped before replacement.
 

@@ -34,19 +34,6 @@ fi
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
 
 ANTIDOTE_HOME="${XDG_DATA_HOME:-$HOME/.local/share}/antidote"
-# Spaceship's async engine needs one spare PTY. macOS can temporarily exhaust
-# them (for example after many terminal panes or agent sessions). Fall back to
-# a clean synchronous prompt in that exceptional state instead of printing
-# zpty/async-worker errors on every redraw.
-if zmodload -i zsh/zpty 2>/dev/null; then
-  zpty -b localenv_pty_probe /bin/true 2>/dev/null
-  localenv_pty_status=$?
-  zpty -d localenv_pty_probe 2>/dev/null || true
-  (( localenv_pty_status == 0 )) || export SPACESHIP_PROMPT_ASYNC=false
-else
-  export SPACESHIP_PROMPT_ASYNC=false
-fi
-export SPACESHIP_CONFIG="$HOME/.config/spaceship.zsh"
 if [[ -f "$ANTIDOTE_HOME/.zsh_plugins.zsh" ]]; then
   ZSH_AUTOSUGGEST_STRATEGY=(history)
   ZSH_AUTOSUGGEST_USE_ASYNC=1
@@ -71,3 +58,9 @@ alias gst='git stash' gsp='git stash push' gpop='git stash pop' grb='git rebase'
 alias grba='git rebase --abort' grbc='git rebase --continue' gfix='git commit --fixup'
 alias gundo='git reset --soft HEAD~1'
 [[ -r "$HOME/.zshrc.local" ]] && source "$HOME/.zshrc.local"
+
+# Persistent renderer plus native Git status: no Zsh PTY workers and no
+# foreground `git status` for ordinary repositories. Keep this as the last line.
+if (( $+commands[oh-my-posh] )); then
+  eval "$(oh-my-posh init zsh --config "$HOME/.config/ohmyposh.toml" --strict)"
+fi
