@@ -10,6 +10,10 @@ setopt INTERACTIVE_COMMENTS NO_BEEP
 zmodload -i zsh/complist
 autoload -Uz compinit
 typeset -U path PATH fpath
+# path_helper leaves /usr/bin ahead of Homebrew. Prepend Homebrew here, before
+# ~/.local/bin, compinit, and mise, so the Homebrew ssh tools win while mise
+# and personal bins stay in front of /opt/homebrew/bin.
+eval "$(/opt/homebrew/bin/brew shellenv)"
 path=("$HOME/.local/bin" $path)
 completion_dir="${XDG_DATA_HOME:-$HOME/.local/share}/zsh/completions"
 [[ -d "$completion_dir" ]] && fpath=("$completion_dir" $fpath)
@@ -92,3 +96,9 @@ alias gundo='git reset --soft HEAD~1'
 if (( $+commands[oh-my-posh] )); then
   eval "$(oh-my-posh init zsh --config "$HOME/.config/ohmyposh.toml" --strict)"
 fi
+
+# >>> grok installer >>>
+export PATH="$HOME/.grok/bin:$PATH"
+fpath=(~/.grok/completions/zsh $fpath)
+autoload -Uz compinit && compinit -C
+# <<< grok installer <<<

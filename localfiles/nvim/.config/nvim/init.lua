@@ -87,12 +87,19 @@ require("gitsigns").setup({
   end,
 })
 
+-- No zsh grammar is installed. The bash parser highlights zsh, and a missing
+-- parser must not abort BufReadPost.
+vim.treesitter.language.register("bash", "zsh")
+
 require("nvim-treesitter").setup({})
 vim.api.nvim_create_autocmd("FileType", {
   pattern = { "go", "gomod", "gowork", "python", "bash", "sh", "zsh", "lua", "json", "yaml", "toml" },
-  callback = function()
-    vim.treesitter.start()
-    vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+  callback = function(args)
+    local lang = vim.treesitter.language.get_lang(args.match) or args.match
+    if not pcall(vim.treesitter.start, args.buf, lang) then
+      return
+    end
+    vim.bo[args.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
   end,
 })
 
